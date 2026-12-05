@@ -1,0 +1,239 @@
+/* AwardTech UPS Monitor - Cockpit dashboard */
+:root {
+    color-scheme: light;
+    --ups-blue: #1473c9;
+    --ups-blue-dark: #0c5da8;
+    --ups-green: #168a4a;
+    --ups-red: #c43b3b;
+    --ups-text: #20252b;
+    --ups-muted: #737b84;
+    --ups-border: #e3e7eb;
+    --ups-card: #ffffff;
+    --ups-bg: #f3f5f7;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+    margin: 0;
+    padding: 24px 28px 18px;
+    background: var(--ups-bg);
+    color: var(--ups-text);
+    font-family: "RedHatText", "Open Sans", Arial, sans-serif;
+    font-size: 14px;
+}
+.ups-page { width: 100%; max-width: 1800px; margin: 0 auto; }
+.page-header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0 0 17px; }
+.brand { display:flex; align-items:center; gap:13px; }
+.brand-icon {
+    width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+    background:#e5f1fc; color:var(--ups-blue); font-size:31px; font-weight:700;
+}
+.brand-bolt { transform:translateY(-1px); }
+.brand h1 { margin:0; font-size:23px; line-height:1.25; font-weight:650; letter-spacing:-.35px; }
+.subtitle { margin-top:3px; color:var(--ups-muted); font-size:12px; }
+.separator { padding:0 4px; color:#a1a8af; }
+.header-actions { display:flex; align-items:center; gap:12px; }
+.status-pill { display:inline-flex; align-items:center; gap:8px; border-radius:18px; padding:7px 14px; font-size:12px; font-weight:600; border:1px solid transparent; white-space:nowrap; }
+.status-pill:before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+.status-online { color:#137b43; background:#eaf6ee; border-color:#c8e7d2; }
+.status-battery { color:#a45b08; background:#fff4e5; border-color:#f2d8ae; }
+.status-unknown { color:#66717c; background:#eef1f4; border-color:#dce1e6; }
+.status-error { color:#b52f2f; background:#fff0f0; border-color:#f0caca; }
+.refresh-button { border:1px solid #d2d8de; border-radius:7px; background:#fff; color:#303942; padding:8px 14px; font:inherit; cursor:pointer; box-shadow:0 1px 2px #0000000a; }
+.refresh-button:hover { background:#f8fafc; border-color:#aeb8c2; }
+.refresh-symbol { font-size:17px; margin-right:5px; vertical-align:-1px; }
+.connection-strip {
+    display:flex; align-items:center; gap:9px; min-height:38px; padding:8px 13px;
+    margin-bottom:16px; border:1px solid var(--ups-border); border-radius:8px;
+    background:#fff; color:#626d77; font-size:12px;
+}
+.connection-dot { width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#aab2ba; }
+.connection-dot.connected { background:#16934e; box-shadow:0 0 0 3px #16934e1b; }
+.connection-dot.disconnected { background:#c43b3b; box-shadow:0 0 0 3px #c43b3b1b; }
+.connection-spacer { flex:1; }
+.connection-strip strong { color:#303942; font-weight:600; }
+.strip-divider { color:#c4c9ce; }
+.dashboard-grid { display:grid; grid-template-columns:minmax(270px, .92fr) minmax(0, 2.8fr); gap:14px; align-items:stretch; }
+.metric-card { min-width:0; background:var(--ups-card); border:1px solid #e6e9ed; border-radius:10px; box-shadow:0 2px 8px #17212b0d, 0 8px 18px #17212b08; }
+.card-label { color:#68727c; font-size:12px; font-weight:500; letter-spacing:.1px; }
+.battery-card { padding:17px 18px 16px; display:flex; flex-direction:column; min-height:490px; }
+.battery-gauge-wrap { display:flex; justify-content:center; align-items:center; flex:1; min-height:250px; }
+.gauge { position:relative; width:100%; max-width:210px; aspect-ratio:300 / 270; margin:0 auto; }
+.gauge svg { display:block; width:100%; height:100%; overflow:visible; }
+.gauge path { fill:none; stroke-width:19; stroke-linecap:round; }
+.gauge-track { stroke:#e8eaec; }
+.gauge-value {
+    stroke:var(--ups-blue); stroke-dasharray:518; stroke-dashoffset:518;
+    transition:stroke-dashoffset .65s ease, stroke .25s ease;
+}
+.gauge-center { position:absolute; left:0; right:0; top:43%; transform:translateY(-50%); text-align:center; }
+.gauge-reading { color:#20252b; font-size:29px; font-weight:600; letter-spacing:-.8px; white-space:nowrap; }
+.gauge-scale { position:absolute; left:13%; right:13%; bottom:0; display:flex; justify-content:space-between; color:#7a828a; font-size:11px; }
+.gauge-large { max-width:270px; }
+.gauge-large .gauge-reading { font-size:42px; }
+.gauge-large path { stroke-width:17; }
+.remaining-block { margin:2px 0 12px; }
+.minor-label { color:#7a828a; font-size:11px; }
+.runtime-reading { margin-top:3px; font-size:23px; font-weight:600; letter-spacing:-.4px; font-variant-numeric:tabular-nums; }
+.status-list { display:grid; gap:8px; padding-top:10px; border-top:1px solid #edf0f2; }
+.status-item { display:flex; align-items:center; gap:9px; color:#68727c; font-size:11px; }
+.status-light { width:9px; height:9px; border-radius:50%; background:#c8cdd2; }
+.status-light.active { background:#15934e; box-shadow:0 0 0 3px #15934e19; }
+#indicator-battery.active { background:#df8a20; box-shadow:0 0 0 3px #df8a2019; }
+#indicator-overload.active, #indicator-low.active { background:#c43b3b; box-shadow:0 0 0 3px #c43b3b19; }
+.secondary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(220px,1fr)); gap:13px; }
+.gauge-card { padding:16px 17px 12px; display:flex; flex-direction:column; }
+.gauge-card .gauge { max-width:190px; margin-top:auto; margin-bottom:auto; }
+.gauge-card .gauge-reading { font-size:27px; }
+.gauge-card .gauge-scale { bottom:0; }
+.device-card { padding:16px 18px; }
+.device-primary { margin:5px 0 12px; color:#20252b; font-size:13px; font-weight:650; }
+.device-field { display:flex; flex-direction:column; gap:3px; margin-top:9px; min-width:0; }
+.device-field span, .detail-field span { color:#7a828a; font-size:10px; }
+.device-field strong { overflow-wrap:anywhere; font-size:12px; font-weight:600; }
+.lower-grid { margin-top:14px; }
+.detail-card { padding:16px 19px 18px; }
+.card-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:14px; }
+.card-subtitle { color:#9299a0; font-size:11px; margin-top:4px; }
+.power-total { text-align:right; font-size:20px; font-weight:650; color:#20252b; }
+.power-total small { display:block; color:#858d95; font-size:10px; font-weight:400; }
+.detail-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 24px; }
+.detail-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.detail-field strong { color:#303942; font-size:12px; font-weight:600; overflow-wrap:anywhere; }
+.detail-field strong.good { color:#168a4a; }
+.raw-details { margin-top:14px; padding:12px 15px; border:1px solid var(--ups-border); border-radius:8px; background:#fff; color:#39434d; }
+.raw-details summary { cursor:pointer; font-size:12px; font-weight:600; }
+.raw-hint { margin-left:8px; color:#9299a0; font-size:11px; font-weight:400; }
+.raw-details pre { max-height:260px; overflow:auto; margin:12px 0 0; padding:13px; border-radius:6px; background:#17212b; color:#b9e6ff; font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; }
+.page-footer { display:flex; justify-content:space-between; gap:12px; padding:13px 3px 0; color:#828a92; font-size:11px; }
+.page-footer strong { color:#58636d; font-weight:600; }
+.is-unavailable .gauge-value { opacity:.15; }
+@media (max-width:1100px) {
+    body { padding:18px; }
+    .dashboard-grid { grid-template-columns:minmax(230px,.8fr) minmax(0,2fr); }
+    .secondary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; }
+    .gauge-card { min-height:205px; }
+}
+@media (max-width:760px) {
+    body { padding:13px; }
+    .page-header { align-items:flex-start; }
+    .brand h1 { font-size:19px; }
+    .dashboard-grid { grid-template-columns:1fr; }
+    .battery-card { min-height:430px; }
+    .secondary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:480px) {
+    .page-header { flex-direction:column; }
+    .header-actions { width:100%; justify-content:space-between; }
+    .secondary-grid { grid-template-columns:1fr 1fr; gap:9px; }
+    .gauge-card { min-height:175px; padding:12px; }
+    .gauge-card .gauge-reading { font-size:20px; }
+    .connection-strip { flex-wrap:wrap; }
+    .connection-spacer { display:none; }
+    .detail-grid { grid-template-columns:1fr 1fr; }
+    .page-footer { flex-direction:column; }
+}
+
+
+/* Nominal output specification panel: not presented as live telemetry. */
+.output-card {
+    padding:16px 17px 18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:220px;
+}
+.output-card .card-label { align-self:flex-start; }
+.output-state {
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    margin-top:27px;
+    padding:5px 10px;
+    border-radius:14px;
+    font-size:11px;
+    font-weight:600;
+}
+.output-voltage-reading {
+    margin-top:8px;
+    color:#20252b;
+    font-size:29px;
+    line-height:1.2;
+    font-weight:600;
+    letter-spacing:-.5px;
+}
+.output-voltage-qualifier {
+    margin-top:7px;
+    color:#20252b;
+    font-size:14px;
+    font-weight:600;
+}
+.output-voltage-note {
+    margin-top:auto;
+    padding-top:10px;
+    color:#737b84;
+    font-size:11px;
+    text-align:center;
+}
+.output-on-line .output-state { color:#137b43; background:#dff4e7; }
+.output-on-line .output-voltage-reading { color:#137b43; }
+.output-on-battery .output-state { color:#a34d1b; background:#fde7dc; }
+.output-unknown .output-state { color:#66717c; background:#eef1f4; }
+.frequency-note {
+    margin-top:-4px;
+    padding-bottom:5px;
+    color:#737b84;
+    font-size:10px;
+    text-align:center;
+}
+@media (max-width:480px) {
+    .output-card { min-height:175px; padding:12px; }
+    .output-state { margin-top:16px; }
+    .output-voltage-reading { font-size:24px; }
+}
+
+
+/* AwardTech GitHub header button and aligned header controls */
+.status-pill {
+    height: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+.refresh-button {
+    height: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.github-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #d2d8de;
+    border-radius: 7px;
+    background: #fff;
+    color: #303942;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 2px #0000000a;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.github-button:hover {
+    background: #f8fafc;
+    border-color: #aeb8c2;
+    color: #303942;
+}
+.github-symbol {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+}
