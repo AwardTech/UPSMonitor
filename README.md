@@ -6,6 +6,12 @@ A lightweight, read-only UPS monitoring dashboard for [Cockpit](https://cockpit-
 **Maintainer:** Award Technical Services  
 **Repository:** https://github.com/AwardTech/UPSMonitor
 
+## Dashboard preview
+
+![UPS Monitor dashboard](docs/ups-monitor-preview.jpg)
+
+The screenshot uses an anonymised example NUT server name and has the UPS serial number redacted.
+
 ## Features
 
 - Cockpit dashboard for a NUT-managed UPS
