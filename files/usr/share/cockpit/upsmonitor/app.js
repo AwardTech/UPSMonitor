@@ -195,7 +195,7 @@
     }
 
     function startPolling() {
-        if (!nutConfig || pollTimer !== null || !nutConfig.reestablish_connection) return;
+        if (!nutConfig || pollTimer !== null) return;
         pollTimer = window.setInterval(fetchStatus, nutConfig.polling_interval * 1000);
     }
 
@@ -215,6 +215,7 @@
             { superuser: "require", err: "message" }
         ).then((result) => {
             updateDashboard(parseMetrics(result), result);
+            startPolling();
         }).catch(showError).finally(() => {
             pollInFlight = false;
         });
@@ -243,7 +244,7 @@
                 setText("polling-label", `Auto-refresh: ${nutConfig.polling_interval} seconds`);
                 setText("connection-message", `Connecting to NUT server ${nutConfig.host}:${nutConfig.port}…`);
                 fetchStatus();
-                if (nutConfig.reestablish_connection) startPolling();
+                startPolling();
             })
             .catch(showConfigurationError);
     }
