@@ -195,7 +195,7 @@
     }
 
     function startPolling() {
-        if (!nutConfig || pollTimer !== null) return;
+        if (!nutConfig || pollTimer !== null || !nutConfig.reestablish_connection) return;
         pollTimer = window.setInterval(fetchStatus, nutConfig.polling_interval * 1000);
     }
 
