@@ -1,0 +1,45 @@
+#!/usr/bin/python3
+"""Read safe UPS Monitor settings; credentials are never sent to the browser."""
+import configparser
+import json
+import re
+import sys
+
+CONFIG = "/etc/cockpit/upsmonitor.conf"
+
+def fail(message):
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
+
+parser = configparser.ConfigParser(interpolation=None)
+try:
+    if not parser.read(CONFIG):
+        fail(f"Configuration file not found: {CONFIG}")
+    if not parser.has_section("connection"):
+        fail("Missing [connection] section in upsmonitor.conf")
+
+    section = parser["connection"]
+    host = section.get("host", "").strip()
+    ups = section.get("ups", "").strip()
+    port = section.getint("port", fallback=3493)
+    polling = section.getint("polling_interval", fallback=60)
+    reconnect = section.getboolean("reestablish_connection", fallback=True)
+
+    if not host or not re.fullmatch(r"[A-Za-z0-9._:-]+", host):
+        fail("Invalid or missing NUT host in upsmonitor.conf")
+    if not ups or not re.fullmatch(r"[A-Za-z0-9_.-]+", ups):
+        fail("Invalid or missing UPS name in upsmonitor.conf")
+    if not 1 <= port <= 65535:
+        fail("NUT port must be between 1 and 65535")
+    if not 5 <= polling <= 3600:
+        fail("Polling interval must be between 5 and 3600 seconds")
+
+    print(json.dumps({
+        "host": host,
+        "port": port,
+        "ups": ups,
+        "polling_interval": polling,
+        "reestablish_connection": reconnect
+    }))
+except (configparser.Error, ValueError, OSError) as exc:
+    fail(f"Invalid UPS Monitor configuration: {exc}")
