@@ -1,0 +1,19 @@
+# AwardTech UPS Monitor configuration
+# Edit this file to configure the NUT server monitored by this Cockpit host.
+# Keep this file owned by root with permissions 600.
+
+[connection]
+
+# NUT server connection
+host=nut-server.example.lan
+port=3493
+ups=myups
+
+# Connection behaviour
+polling_interval=60
+reestablish_connection=true
+
+# Optional NUT login credentials (reserved for future authenticated operations).
+username=
+password=
+# password is the same password found in upsd.users
