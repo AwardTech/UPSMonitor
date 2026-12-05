@@ -1,0 +1,10 @@
+{
+    "version": "1.0",
+    "menu": {
+        "upsmonitor": {
+            "label": "UPS Monitor",
+            "order": 99,
+            "path": "dashboard.html"
+        }
+    }
+}
