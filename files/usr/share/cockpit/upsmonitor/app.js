@@ -2,6 +2,7 @@
 (() => {
     "use strict";
 
+    const UPS_MONITOR_VERSION = "v1.0.0";
     const CONFIG_HELPER = "/usr/libexec/upsmonitor-config";
     const $ = (id) => document.getElementById(id);
     let nutConfig = null;
@@ -250,6 +251,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+        setText("ups-monitor-version", UPS_MONITOR_VERSION);
         $("refresh-btn")?.addEventListener("click", fetchStatus);
         loadConfiguration();
     });
