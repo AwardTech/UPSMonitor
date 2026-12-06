@@ -14,6 +14,7 @@ A lightweight, read-only UPS monitoring dashboard for [Cockpit](https://cockpit-
 - Configurable polling interval
 - Optional automatic reconnection/polling after a connection failure
 - Manual Refresh control
+- UPS Monitor version displayed in the connection strip
 - Connection status and last-update indication
 - Configuration stored separately from the application files
 
