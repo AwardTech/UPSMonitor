@@ -19,6 +19,8 @@ A lightweight, read-only UPS monitoring dashboard for [Cockpit](https://cockpit-
 
 The information shown depends on the capabilities and variables exposed by the connected UPS and its NUT driver. A field that the UPS does not report may be shown as unavailable.
 
+![UPS Monitor dashboard](ups-monitor-github-screenshot.webp)
+
 ## Scope and security
 
 UPS Monitor is intended for **monitoring only**. It does not issue UPS commands, change UPS settings, initiate tests, or perform shutdown operations. Use a dedicated NUT administration client, such as NUTDesk, for supported control and configuration tasks.
