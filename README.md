@@ -2,9 +2,7 @@
 
 A lightweight, read-only UPS monitoring dashboard for [Cockpit](https://cockpit-project.org/) on Linux. It reads telemetry from a Network UPS Tools (NUT) server using `upsc` and presents the information in the Cockpit web interface.
 
-**Project:** UPS Monitor  
-**Maintainer:** Award Technical Services  
-**Repository:** https://github.com/AwardTech/UPSMonitor
+![UPS Monitor dashboard](ups-monitor-github-screenshot.webp)
 
 ## Features
 
@@ -19,8 +17,6 @@ A lightweight, read-only UPS monitoring dashboard for [Cockpit](https://cockpit-
 - Configuration stored separately from the application files
 
 The information shown depends on the capabilities and variables exposed by the connected UPS and its NUT driver. A field that the UPS does not report may be shown as unavailable.
-
-![UPS Monitor dashboard](ups-monitor-github-screenshot.webp)
 
 ## Scope and security
 
