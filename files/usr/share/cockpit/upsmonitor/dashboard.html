@@ -27,9 +27,7 @@
                     </svg>
                     <span>UPS Monitor on GitHub</span>
                 </a>
-                <button id="refresh-btn" class="refresh-button" type="button">
-                    <span class="refresh-symbol">↻</span> Refresh
-                </button>
+                <button id="refresh-btn" class="refresh-button" type="button"><span class="refresh-symbol">↻</span> Refresh</button>
             </div>
         </header>
 
@@ -45,99 +43,107 @@
         </div>
 
         <div class="dashboard-grid">
-            <section class="metric-card battery-card">
-                <div class="card-label">Battery charge</div>
-                <div class="battery-gauge-wrap">
-                    <div class="gauge gauge-large" id="gauge-battery">
-                        <svg viewBox="0 0 300 270" role="img" aria-label="Battery charge">
-                            <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-                            <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-                        </svg>
-                        <div class="gauge-center"><div class="gauge-reading">—</div></div>
-                        <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
-                    </div>
-                </div>
-                <div class="remaining-block">
-                    <div class="minor-label">Remaining time</div>
-                    <div class="runtime-reading" id="runtime-reading">—</div>
-                </div>
-                <div class="status-list">
-                    <div class="status-item"><span class="status-light" id="indicator-online"></span>UPS On Line</div>
-                    <div class="status-item"><span class="status-light" id="indicator-battery"></span>UPS On Battery</div>
-                    <div class="status-item"><span class="status-light" id="indicator-overload"></span>UPS Overload</div>
-                    <div class="status-item"><span class="status-light" id="indicator-low"></span>UPS Battery Low</div>
-                </div>
-            </section>
-
-            <div class="secondary-grid">
-                <section class="metric-card gauge-card normal">
-        <div class="card-label">UPS load</div>
-        <div class="gauge" id="gauge-load">
-            <svg viewBox="0 0 300 270" role="img" aria-label="UPS load">
-                <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-                <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-            </svg>
-            <div class="gauge-center">
-                <div class="gauge-reading">—</div>
+            <div class="primary-grid">
+        <section class="metric-card gauge-card">
+            <div class="card-label">Battery charge</div>
+            <div class="gauge" id="gauge-battery">
+                <svg viewBox="0 0 300 270" role="img" aria-label="Battery charge">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
             </div>
-            <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
-        </div>
-    </section>
-                <section class="metric-card gauge-card normal">
-        <div class="card-label">Input voltage</div>
-        <div class="gauge" id="gauge-input">
-            <svg viewBox="0 0 300 270" role="img" aria-label="Input voltage">
-                <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-                <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-            </svg>
-            <div class="gauge-center">
-                <div class="gauge-reading">—</div>
+            <div class="metric-qualifier" id="gauge-battery-qualifier">Awaiting telemetry</div>
+            <div class="gauge-support">
+                <span class="support-label">Remaining time</span>
+                <strong class="support-reading" id="runtime-reading">—</strong>
             </div>
-            <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
-        </div>
-    </section>
-                                <section class="metric-card output-card output-unknown" id="output-voltage-panel">
-                    <div class="card-label">Output voltage</div>
-                    <div class="output-state" id="output-state">Status unavailable</div>
-                    <div class="output-voltage-reading" id="output-voltage-reading">230 V</div>
-                    <div class="output-voltage-qualifier" id="output-voltage-qualifier">AC nominal</div>
-                    <div class="output-voltage-note" id="output-voltage-note">Nominal output specification</div>
-                </section>
-                <section class="metric-card gauge-card normal">
-        <div class="card-label">Battery voltage</div>
-        <div class="gauge" id="gauge-battery-voltage">
-            <svg viewBox="0 0 300 270" role="img" aria-label="Battery voltage">
-                <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-                <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-            </svg>
-            <div class="gauge-center">
-                <div class="gauge-reading">—</div>
+        </section>
+        <section class="metric-card gauge-card">
+            <div class="card-label">UPS load</div>
+            <div class="gauge" id="gauge-load">
+                <svg viewBox="0 0 300 270" role="img" aria-label="UPS load">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
             </div>
-            <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
-        </div>
-    </section>
-                <section class="metric-card gauge-card normal">
-        <div class="card-label">Mains frequency</div>
-        <div class="gauge" id="gauge-frequency">
-            <svg viewBox="0 0 300 270" role="img" aria-label="Frequency">
-                <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-                <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
-            </svg>
-            <div class="gauge-center">
-                <div class="gauge-reading">—</div>
+            <div class="metric-qualifier" id="gauge-load-qualifier">Awaiting telemetry</div>
+            <div class="gauge-support">
+                <span class="support-label" id="watts-qualifier">Estimated output power</span>
+                <strong class="support-reading" id="watts-reading">—</strong>
             </div>
-            <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">100</span></div>
-        </div>
-        <div class="frequency-note" id="frequency-note">Nominal · 50 Hz supply</div>
-    </section>
-                <section class="metric-card device-card">
-                    <div class="card-label">Device</div>
-                    <div class="device-primary" id="ups-name">apcups</div>
-                    <div class="device-field"><span>Manufacturer</span><strong id="device-manufacturer">—</strong></div>
-                    <div class="device-field"><span>Name</span><strong id="device-name">—</strong></div>
-                    <div class="device-field"><span>Serial</span><strong id="device-serial">—</strong></div>
-                    <div class="device-field"><span>Firmware</span><strong id="firmware-version">—</strong></div>
-                </section>
+        </section>
+        <section class="metric-card gauge-card">
+            <div class="card-label">Input voltage</div>
+            <div class="gauge" id="gauge-input-voltage">
+                <svg viewBox="0 0 300 270" role="img" aria-label="Input voltage">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">180</span><span class="gauge-max">280</span></div>
+            </div>
+            <div class="metric-qualifier" id="gauge-input-voltage-qualifier">Awaiting telemetry</div>
+        </section>
+        <section class="metric-card gauge-card">
+            <div class="card-label">Input frequency</div>
+            <div class="gauge" id="gauge-input-frequency">
+                <svg viewBox="0 0 300 270" role="img" aria-label="Input frequency">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">45</span><span class="gauge-max">55</span></div>
+            </div>
+            <div class="metric-qualifier" id="gauge-input-frequency-qualifier">Awaiting telemetry</div>
+        </section>
+        <section class="metric-card device-card">
+            <div class="card-label">UPS details</div>
+            <div class="device-primary" id="ups-name">apcups</div>
+            <div class="device-field"><span>Manufacturer</span><strong id="device-manufacturer">—</strong></div>
+            <div class="device-field"><span>Name</span><strong id="device-name">—</strong></div>
+            <div class="device-field"><span>Serial</span><strong id="device-serial">—</strong></div>
+            <div class="device-field"><span>Firmware</span><strong id="firmware-version">—</strong></div>
+        </section>
+        <section class="metric-card gauge-card">
+            <div class="card-label">Battery voltage</div>
+            <div class="gauge" id="gauge-battery-voltage">
+                <svg viewBox="0 0 300 270" role="img" aria-label="Battery voltage">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">0</span><span class="gauge-max">60</span></div>
+            </div>
+            <div class="metric-qualifier" id="gauge-battery-voltage-qualifier">Awaiting telemetry</div>
+        </section>
+        <section class="metric-card gauge-card">
+            <div class="card-label">Output voltage</div>
+            <div class="gauge" id="gauge-output-voltage">
+                <svg viewBox="0 0 300 270" role="img" aria-label="Output voltage">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">180</span><span class="gauge-max">280</span></div>
+            </div>
+            <div class="metric-qualifier" id="gauge-output-voltage-qualifier">Awaiting telemetry</div>
+        </section>
+        <section class="metric-card gauge-card">
+            <div class="card-label">Output frequency</div>
+            <div class="gauge" id="gauge-output-frequency">
+                <svg viewBox="0 0 300 270" role="img" aria-label="Output frequency">
+                    <path class="gauge-track" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                    <path class="gauge-value" d="M 72.2 227.8 A 110 110 0 1 1 227.8 227.8"></path>
+                </svg>
+                <div class="gauge-center"><div class="gauge-reading">—</div></div>
+                <div class="gauge-scale"><span class="gauge-min">45</span><span class="gauge-max">55</span></div>
+            </div>
+            <div class="metric-qualifier" id="gauge-output-frequency-qualifier">Awaiting telemetry</div>
+        </section>
             </div>
         </div>
 
@@ -146,20 +152,60 @@
                 <div class="card-heading">
                     <div>
                         <div class="card-label">Power &amp; battery details</div>
-                        <div class="card-subtitle">Additional live UPS measurements</div>
+                        <div class="card-subtitle">Additional UPS telemetry and nominal specifications</div>
                     </div>
-                    <div class="power-total"><span id="watts-reading">—</span><small>Estimated power</small></div>
                 </div>
-                <div class="detail-grid">
-                    <div class="detail-field"><span>Nominal UPS power</span><strong id="nominal-power">—</strong></div>
-                    <div class="detail-field"><span>Battery type</span><strong id="battery-type">—</strong></div>
-                    <div class="detail-field"><span>Battery nominal voltage</span><strong id="battery-nominal">—</strong></div>
-                    <div class="detail-field"><span>Input nominal voltage</span><strong id="input-nominal">—</strong></div>
-                    <div class="detail-field"><span>Self-test</span><strong id="self-test" class="detail-value">—</strong></div>
-                    <div class="detail-field"><span>Beeper</span><strong id="beeper-status">—</strong></div>
-                    <div class="detail-field"><span>Input sensitivity</span><strong id="sensitivity">—</strong></div>
-                    <div class="detail-field"><span>NUT driver</span><strong id="nut-driver">—</strong></div>
-                    <div class="detail-field"><span>NUT version</span><strong id="nut-version">—</strong></div>
+                <div class="detail-groups">
+                    <section class="detail-group">
+                        <h3>Power</h3>
+                        <div class="detail-grid">
+                            <div class="detail-field"><span>Nominal UPS power</span><strong id="nominal-power">—</strong><small id="nominal-power-qualifier"></small></div>
+                            <div class="detail-field"><span>Apparent power</span><strong id="apparent-power">—</strong><small id="apparent-power-qualifier"></small></div>
+                            <div class="detail-field"><span>Output current</span><strong id="output-current">—</strong><small id="output-current-qualifier"></small></div>
+                            <div class="detail-field"><span>UPS efficiency</span><strong id="ups-efficiency">—</strong><small id="ups-efficiency-qualifier"></small></div>
+                        </div>
+                    </section>
+                    <section class="detail-group">
+                        <h3>Battery</h3>
+                        <div class="detail-grid">
+                            <div class="detail-field"><span>Battery type</span><strong id="battery-type">—</strong></div>
+                            <div class="detail-field"><span>Nominal voltage</span><strong id="battery-nominal">—</strong><small id="battery-nominal-qualifier"></small></div>
+                            <div class="detail-field"><span>Battery current</span><strong id="battery-current">—</strong><small id="battery-current-qualifier"></small></div>
+                            <div class="detail-field"><span>Battery temperature</span><strong id="battery-temperature">—</strong><small id="battery-temperature-qualifier"></small></div>
+                            <div class="detail-field"><span>Battery health</span><strong id="battery-health">—</strong></div>
+                            <div class="detail-field"><span>Charger status</span><strong id="charger-status">—</strong></div>
+                        </div>
+                    </section>
+                    <section class="detail-group">
+                        <h3>Electrical</h3>
+                        <div class="detail-grid">
+                            <div class="detail-field"><span>Input nominal voltage</span><strong id="input-nominal">—</strong><small id="input-nominal-qualifier"></small></div>
+                            <div class="detail-field"><span>Output nominal voltage</span><strong id="output-nominal">—</strong><small id="output-nominal-qualifier"></small></div>
+                            <div class="detail-field"><span>Input nominal frequency</span><strong id="input-frequency-nominal">—</strong><small id="input-frequency-nominal-qualifier"></small></div>
+                            <div class="detail-field"><span>Output nominal frequency</span><strong id="output-frequency-nominal">—</strong><small id="output-frequency-nominal-qualifier"></small></div>
+                        </div>
+                    </section>
+                    <section class="detail-group">
+                        <h3>UPS information</h3>
+                        <div class="detail-grid">
+                            <div class="detail-field"><span>Manufacturer</span><strong id="detail-manufacturer">—</strong></div>
+                            <div class="detail-field"><span>Model</span><strong id="detail-model">—</strong></div>
+                            <div class="detail-field"><span>Serial</span><strong id="detail-serial">—</strong></div>
+                            <div class="detail-field"><span>Firmware</span><strong id="detail-firmware">—</strong></div>
+                            <div class="detail-field"><span>Operating mode</span><strong id="ups-mode">—</strong></div>
+                            <div class="detail-field"><span>UPS temperature</span><strong id="ups-temperature">—</strong><small id="ups-temperature-qualifier"></small></div>
+                        </div>
+                    </section>
+                    <section class="detail-group">
+                        <h3>Configuration / status</h3>
+                        <div class="detail-grid">
+                            <div class="detail-field"><span>Self-test</span><strong id="self-test">—</strong></div>
+                            <div class="detail-field"><span>Beeper</span><strong id="beeper-status">—</strong></div>
+                            <div class="detail-field"><span>Input sensitivity</span><strong id="sensitivity">—</strong></div>
+                            <div class="detail-field"><span>NUT driver</span><strong id="nut-driver">—</strong></div>
+                            <div class="detail-field"><span>NUT version</span><strong id="nut-version">—</strong></div>
+                        </div>
+                    </section>
                 </div>
             </div>
         </section>
@@ -171,7 +217,7 @@
 
         <footer class="page-footer">
             <span>Last updated: <strong id="last-updated">Never</strong></span>
-            <span>Monitoring host: <strong>Cockpit host</strong></span>
+            <span>Dashboard host: <strong id="dashboard-host">Detecting…</strong></span>
         </footer>
     </main>
 </body>
